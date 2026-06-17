@@ -49,11 +49,25 @@ def enviar():
 #limpando caixas de texto
     estado.delete(0, END)
     responsavel.delete(0, END)
-
 #criando botao de enviar
 
-enviar_btn = Button(root, text="Enviar", command=enviar)
+enviar_btn = Button(root, text="Enviar", bg="green", command=enviar)
 enviar_btn.grid(row=2,column=0, columnspan=3 , pady=10, padx=10, ipadx=100)
+#criando funcao de consulta
+def consultar():
+    cursor.execute("""SELECT *, oid FROM viaturas""")
+    resultado = cursor.fetchall()
+    resultado_imprimir = ''
+    for linha in resultado:
+        resultado_imprimir += str(linha) + "\n"
+        consulta_label.config(text=resultado_imprimir)
+    return resultado_imprimir
+#criando botao de consulta
+consulta_btn = Button(root,text="Consultar",command=consultar)
+consulta_btn.grid(row=2,column=0,padx=10,pady=10, rowspan=2)
+
+consulta_label = Label(root, text="")
+consulta_label.grid(row=4, column=1, padx=10, pady=10, rowspan=2, columnspan=3)
 
 #criando funcao deletar
 def deletar():
@@ -69,9 +83,6 @@ deletar_btn.grid(row=3,column=0, pady=10, padx=10, ipadx=100, columnspan=2)
 
 #Commit das mudanças
 conn.commit()
-
-#fechando a conexao
-#conn.close()
 
 #loop principal
 root.mainloop()
